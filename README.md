@@ -67,10 +67,10 @@ Abra <http://localhost:3000>, clique em **Continuar com Google** e pronto.
 A Central fala com o Ekyte pelo **MCP do Ekyte** (Model Context Protocol), usando um **token de perfil** seu.
 
 1. No Ekyte, abra o seu **usuário** (perfil) e **gere um token de perfil**.
-2. Monte a URL do MCP do Ekyte com esse token e coloque no `.env.local`:
+2. Coloque o token na URL do MCP do Ekyte e salve no `.env.local`:
 
    ```env
-   EKYTE_MCP_URL=https://...
+   EKYTE_MCP_URL=https://mcp.ekyte.com/mcp?token=SEU_TOKEN
    ```
 
    O token dá acesso à sua conta no Ekyte, então **trate a URL como senha**: nunca a publique nem a versione.
