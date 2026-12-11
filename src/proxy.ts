@@ -5,8 +5,6 @@ const publicPaths = new Set([
   "/acesso",
   "/api/google/oauth/start",
   "/api/google/oauth/callback",
-  "/api/automations/meetings",
-  "/api/webhooks/meeting-transcripts",
 ]);
 
 export function proxy(request: NextRequest) {

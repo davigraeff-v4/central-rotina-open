@@ -15,7 +15,6 @@ Cada pessoa roda a **sua própria instância**, conectada ao **seu** Google e ao
 | **Rotinas** | Tarefas recorrentes (dias úteis, dias da semana, dia do mês) | Central |
 | **Ekyte** | Suas tarefas ativas | Ekyte (MCP) |
 | **Coordenação / Relatórios** | Prazos, acompanhamentos e indicadores | Central |
-| **Reuniões** *(opcional)* | Resume transcrições e gera ata e checklist | Gemini |
 
 Documentos do Drive são lidos apenas em modo leitura (metadados).
 
@@ -24,8 +23,8 @@ Documentos do Drive são lidos apenas em modo leitura (metadados).
 Pré-requisitos: Node.js 22+, npm, uma conta Google e acesso ao Ekyte.
 
 ```bash
-git clone https://github.com/<seu-usuario>/central-rotina.git
-cd central-rotina
+git clone https://github.com/davigraeff-v4/central-rotina-open.git
+cd central-rotina-open
 npm install
 cp .env.example .env.local
 ```
@@ -65,16 +64,17 @@ Abra <http://localhost:3000>, clique em **Continuar com Google** e pronto.
 
 ### 2. Conectando o Ekyte
 
-A Central fala com o Ekyte pelo **MCP do Ekyte** (Model Context Protocol).
+A Central fala com o Ekyte pelo **MCP do Ekyte** (Model Context Protocol), usando um **token de perfil** seu.
 
-1. Obtenha a URL do servidor MCP da sua conta no Ekyte. Ela já carrega o seu token de acesso, então **trate-a como senha**: nunca a publique nem a versione.
-2. Coloque no `.env.local`:
+1. No Ekyte, abra o seu **usuário** (perfil) e **gere um token de perfil**.
+2. Monte a URL do MCP do Ekyte com esse token e coloque no `.env.local`:
 
    ```env
    EKYTE_MCP_URL=https://...
    ```
 
-3. `EKYTE_USER_ID` é opcional: se estiver vazio, a Central descobre o seu usuário automaticamente pelo token do MCP. Só preencha se quiser forçar outro usuário.
+   O token dá acesso à sua conta no Ekyte, então **trate a URL como senha**: nunca a publique nem a versione.
+3. `EKYTE_USER_ID` é opcional: se estiver vazio, a Central descobre o seu usuário automaticamente pelo token. Só preencha se quiser forçar outro usuário.
 
 Confira em **Configurações** (ícone de engrenagem no menu): o Ekyte e os três serviços Google devem aparecer como conectados.
 
@@ -93,18 +93,6 @@ Confira em **Configurações** (ícone de engrenagem no menu): o Ekyte e os trê
 
 Se quiser rodar em outro lugar, é um app Next.js comum: `npm run build && npm start`.
 
-## Automação de reuniões (opcional)
-
-Resume transcrições de reuniões com o Gemini, gera ata para o cliente e checklist interno, e liga cada reunião ao evento da Agenda. Para ativar, defina:
-
-```env
-GEMINI_API_KEY=...          # https://aistudio.google.com/apikey
-CRON_SECRET=...             # a Vercel envia no cron diário (vercel.json)
-MEETING_WEBHOOK_SECRET=...  # mínimo 32 caracteres, para o webhook externo
-```
-
-O webhook `POST /api/webhooks/meeting-transcripts` exige `Authorization: Bearer <MEETING_WEBHOOK_SECRET>` e aceita JSON de até 500 KB. Sem `GEMINI_API_KEY`, essa parte simplesmente não funciona; o restante da Central não depende dela.
-
 ## Desenvolvimento
 
 ```bash
@@ -119,7 +107,7 @@ Stack: Next.js (App Router), React, TypeScript, Tailwind CSS, Postgres (Neon), M
 ## Segurança
 
 - Nunca versione `.env*`, `.data/` ou arquivos `client_secret*.json` (já estão no `.gitignore`).
-- A sessão é um cookie assinado (HMAC) com `TOKEN_ENCRYPTION_KEY`; todas as rotas, exceto o login e os webhooks autenticados por segredo, exigem sessão.
+- A sessão é um cookie assinado (HMAC) com `TOKEN_ENCRYPTION_KEY`; todas as rotas, exceto as de login, exigem sessão.
 - Encontrou uma vulnerabilidade? Abra uma *security advisory* privada no GitHub em vez de uma issue pública.
 
 ## Licença

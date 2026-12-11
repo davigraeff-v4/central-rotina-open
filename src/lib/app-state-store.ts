@@ -9,11 +9,9 @@ export const APP_STATE_KEYS = [
   "tasks",
   "routines",
   "routine-executions",
-  "meeting-records",
   "email-states",
   "coordination-followups",
   "notification-states",
-  "meeting-automation",
 ] as const;
 
 export type AppStateKey = (typeof APP_STATE_KEYS)[number];
