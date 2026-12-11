@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f1f0ee;
+  --foreground: #202124;
+  --muted: #6f7278;
+  --line: #dedbd6;
+  --line-subtle: #e9e6e1;
+  --card: #fbfaf8;
+  --sidebar: #f6f5f3;
+  --input: #f3f1ee;
+  --accent: #c8102e;
+  --accent-hover: #a90d26;
+  --accent-soft: #f5e4e7;
+  --accent-soft-text: #9e1028;
+  --success-soft: #e5f0e9;
+  --success-text: #286140;
+  --warning-soft: #f5eddd;
+  --warning-text: #765b22;
+  --danger-soft: #f5e4e6;
+  --danger-text: #9c2635;
+  --info-soft: #e5edf2;
+  --info-text: #315c72;
+  --neutral-soft: #eae8e4;
+  --neutral-text: #555960;
+  --shadow-color: rgba(39, 35, 31, 0.06);
+  color-scheme: light;
+}
+
+html.dark {
+  --background: #101214;
+  --foreground: #f0f1f2;
+  --muted: #9a9da3;
+  --line: #2d3034;
+  --line-subtle: #25282c;
+  --card: #191b1e;
+  --sidebar: #141619;
+  --input: #202327;
+  --accent: #df3049;
+  --accent-hover: #eb4259;
+  --accent-soft: rgba(223, 48, 73, 0.15);
+  --accent-soft-text: #ff8798;
+  --success-soft: rgba(73, 168, 112, 0.14);
+  --success-text: #82c99e;
+  --warning-soft: rgba(206, 155, 55, 0.14);
+  --warning-text: #ddba70;
+  --danger-soft: rgba(223, 74, 91, 0.15);
+  --danger-text: #f18a98;
+  --info-soft: rgba(82, 148, 184, 0.15);
+  --info-text: #8fc2dc;
+  --neutral-soft: #25282c;
+  --neutral-text: #b4b7bc;
+  --shadow-color: rgba(0, 0, 0, 0.18);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-sidebar: var(--sidebar);
+  --color-input: var(--input);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: "Inter", "SF Pro Display", "SF Pro Text", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--background); }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "SF Pro Display", "SF Pro Text", ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+::selection { background: var(--accent-soft); color: var(--accent-soft-text); }
+
+.scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+.form-control {
+  width: 100%;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--input);
+  padding: 0 0.875rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  background: var(--card);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Existing surfaces use Tailwind's white utility. Keep them semantic across themes. */
+.bg-white { background-color: var(--card); }
+.bg-white\/85 { background-color: color-mix(in srgb, var(--card) 92%, transparent); }
+.focus\:bg-white:focus { background-color: var(--card); }
+.ring-white { --tw-ring-color: var(--card); }
+
+/* Accent color applied everywhere. */
+.bg-violet-50,
+.bg-violet-100,
+.bg-violet-50\/30,
+.bg-violet-50\/40,
+.bg-violet-50\/60 { background-color: var(--accent-soft); }
+.text-violet-600,
+.text-violet-700,
+.text-violet-950 { color: var(--accent-soft-text); }
+.border-violet-100 { border-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+
+/* Semantic statuses use dedicated contrast values in both themes. */
+.bg-emerald-50,
+.bg-emerald-100 { background-color: var(--success-soft); }
+.text-emerald-600,
+.text-emerald-700,
+.text-emerald-800,
+.text-emerald-900 { color: var(--success-text); }
+.border-emerald-200 { border-color: color-mix(in srgb, var(--success-text) 26%, transparent); }
+
+.bg-amber-50,
+.bg-amber-100,
+.bg-amber-50\/70 { background-color: var(--warning-soft); }
+.text-amber-600,
+.text-amber-700,
+.text-amber-800,
+.text-amber-900,
+.text-amber-950 { color: var(--warning-text); }
+.border-amber-200,
+.border-amber-200\/70 { border-color: color-mix(in srgb, var(--warning-text) 25%, transparent); }
+
+.bg-rose-50,
+.bg-rose-100 { background-color: var(--danger-soft); }
+.text-rose-600,
+.text-rose-700,
+.text-rose-800,
+.text-rose-900 { color: var(--danger-text); }
+.border-rose-200 { border-color: color-mix(in srgb, var(--danger-text) 25%, transparent); }
+
+.bg-sky-50,
+.bg-blue-50 { background-color: var(--info-soft); }
+.text-sky-700,
+.text-blue-700 { color: var(--info-text); }
+
+.bg-slate-50,
+.bg-slate-100 { background-color: var(--neutral-soft); }
+.text-slate-600,
+.text-slate-700 { color: var(--neutral-text); }
+
+html.dark .text-\[\#1c1f27\],
+html.dark .text-\[\#252832\],
+html.dark .text-\[\#30343e\],
+html.dark .text-\[\#424650\],
+html.dark .text-\[\#454a55\],
+html.dark .text-\[\#4c515c\],
+html.dark .text-\[\#4d5260\],
+html.dark .text-\[\#545966\] { color: var(--foreground); }
+
+html.dark .bg-\[\#fafafa\],
+html.dark .bg-\[\#fafaff\],
+html.dark .bg-\[\#fafbfc\],
+html.dark .bg-\[\#fbfbfc\] { background-color: var(--input); }
+
+.app-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 8px 26px var(--shadow-color);
+}
+
+.app-primary-button {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.app-primary-button:hover { background: var(--accent-hover); }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-enter { animation: enter 380ms ease-out both; }
